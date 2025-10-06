@@ -2,6 +2,11 @@
 
 This is a collection of exploratory, demonstration, and other fun projects I am working on including Large Language Model (LLM), Agents, Retrieval-Augmented Generation (RAG), and more.
 
+### MCP CSV Query
+
+Use a Model Context Protocol (MCP) server to provide LLM access and Structured Query Language (SQL) support to query CSV data to improve LLM responses.
+
+[mcp_csv_query](https://github.com/azlarry/mcp_csv_query)
 
 ### LLM LoRA Fine-Tuning using MLX LM
 
