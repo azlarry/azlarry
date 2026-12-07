@@ -1,48 +1,25 @@
-## Welcome!
+## Hi, I'm Larry Stallman
 
-This is a collection of exploratory, demonstration, and other fun projects I am working on including Large Language Model (LLM), Agents, Retrieval-Augmented Generation (RAG), and more.
+**Co-Founder & CTO at Red Queen Logic.** Developing a private and secure AI system, built entirely around you.
 
-### MCP CSV Query
+I'm an engineering and product leader with 25+ years taking AI, edge and distributed platforms from 0-to-1 through acquisition and enterprise scale. Before Red Queen Logic I led engineering and product for AI edge-sensor and MLOps platforms at SoundThinking, and AI-powered identity products at Microsoft.
 
-Use a Model Context Protocol (MCP) server to provide LLM access and Structured Query Language (SQL) support to query CSV data to improve LLM responses.
+**Focus areas:** agentic AI and LLM platforms · agent memory and retrieval · evaluation and observability · platform security · edge AI
 
-[mcp_csv_query](https://github.com/azlarry/mcp_csv_query)
+[LinkedIn](https://www.linkedin.com/in/lstallman/)
 
-### LLM LoRA Fine-Tuning using MLX LM
+---
 
-Use Low-Rank Adaptation (LoRA) fine-tuning to improve LLM responses.
+### Hands-on prototypes
 
-[model_fine_tuning_mlx_lm](https://github.com/azlarry/model_fine_tuning_mlx_lm)
+My production work is private, so these public repos are small, self-contained experiments. Each one sets a baseline, measures whether the technique actually improves the answer, and closes with what I'd change before putting it in production.
 
-### Langchain LLM with RAG + PDF to query technical documents
+| Project | What it explores |
+|---|---|
+| [**mcp_csv_query**](https://github.com/azlarry/mcp_csv_query) | A Model Context Protocol (MCP) server that gives a local LLM SQL access to tabular data, with a before-and-after comparison of answer quality. |
+| [**model_fine_tuning_mlx_lm**](https://github.com/azlarry/model_fine_tuning_mlx_lm) | LoRA fine-tuning of a small open-weight model on Apple Silicon with MLX LM, including what failed and why. |
+| [**langchain_pdf_rag**](https://github.com/azlarry/langchain_pdf_rag) | Retrieval-augmented generation over a federal safety standard, with source citations for every answer. |
+| [**langchain_rag_vectordb**](https://github.com/azlarry/langchain_rag_vectordb) | RAG over a vector database of structured season statistics. |
+| [**langchain_csv_rag**](https://github.com/azlarry/langchain_csv_rag) | A LangChain dataframe agent answering aggregate questions over CSV data, and the security trade-offs of letting it run code. |
 
-Use Langchain and RAG to leverage data in PDF technical document to improve LLM responses.
-
-[langchain_pdf_rag](https://github.com/azlarry/langchain_pdf_rag)
-
-### Langchain LLM with RAG + Vector database to analyze NFL player statistics
-
-Use Langchain and RAG to leverage data in a vector database to improve LLM responses.
-
-[langchain_rag_vectordb](https://github.com/azlarry/langchain_rag_vectordb)
-
-### Langchain LLM with RAG + CSV to analyze NFL player statistics
-
-Use Langchain and RAG to leverage data in a CSV file to improve LLM responses.
-
-[langchain_csv_rag](https://github.com/azlarry/langchain_csv_rag)
-
-<!--
-**azlarry/azlarry** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+All of them run locally on open-weight models, with no hosted APIs required.
