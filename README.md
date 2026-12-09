@@ -14,10 +14,11 @@ I'm an engineering and product leader with 25+ years taking AI, edge and distrib
 
 [**nfl_agent_evals**](https://github.com/azlarry/nfl_agent_evals) is a local tool-using agent that answers questions about a fixed 2025 NFL dataset, together with the evaluation harness that measures it. The agent is the easy part; the project is about how to tell whether an agent is any good.
 
-- **Agent:** explicit planning, bounded tool use and cited answers. Tools run behind a real MCP subprocess boundary, and every query goes through a read-only SQL guard with allowlists and time, row and byte limits.
-- **Evals:** 54 golden cases whose answers are computed in code, across eight categories that include unanswerable questions, unsafe SQL and prompt injection. Accuracy, refusals, tool errors, unsafe attempts, steps, latency, tokens and repeat variance are scored separately.
-- **Results:** a 648-trial matrix of two open-weight models, with and without planning, three repeats each. Planning took the small model's lookups from 0% to 100% at twice the tokens; for the larger model the difference was within repeat variance. Failure analysis then pointed to a schema fix that raised multi-hop accuracy from 0% to 60% in a targeted follow-up.
-- **Rigor:** oracle and null baselines check the scorer before any model is scored. Every report records its config, model digest and data and code hashes, and failed runs are kept and diagnosed, never overwritten.
+- **Agent:** optional planning, bounded tool use and cited answers. Tools run in a real MCP subprocess, and SQL queries go through a read-only guard with allowlists and time, row and byte limits.
+- **Evals:** 54 cases with answers computed in code, including unanswerable questions, unsafe SQL and prompt injection. Deterministic scoring is primary. A separate LLM judge matched my ratings on 8/10 samples, all of which I gave the same rating.
+- **Results:** 648 scored Mac Studio trials with a small and a larger open-weight model. The larger model scored 87.0% direct and 92.6% with planning. The 5.6-point gap was within repeat variance, so the run does not isolate a planning effect. Planning did not improve the small model. In a targeted 30-trial follow-up, a schema fix raised the larger model's direct multi-hop accuracy from 0% to 60%. In a separate acceptance gate, the larger model passed 8/8 design examples in direct mode.
+- **Rigor:** oracle and null baselines check the scorer. Reports record the configuration, model digest, and data and code provenance. Failed runs and original reports are kept.
+- **Built with OpenAI Codex:** I wrote the design spec and acceptance criteria, directed Codex's implementation, and reviewed every change through PRs. Measured failures, fixes and validation stayed in Git history.
 
 ### Hands-on prototypes
 
