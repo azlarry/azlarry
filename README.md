@@ -10,6 +10,17 @@ I'm an engineering and product leader with 25+ years taking AI, edge and distrib
 
 ---
 
+### Featured: an agent harness, built from scratch
+
+[**building_ops_agent**](https://github.com/azlarry/building_ops_agent) runs a simulated two-floor office building with a hand-written agent loop and local open-weight models. The agent answers questions and proposes actions. The project is the harness around it, the part that turns a model into a dependable system. It uses no agent framework.
+
+- **Harness:** the loop has step, time and token limits and records a stop reason for every run. A context builder works to a token budget and records what it left out.
+- **Permissions:** reads run freely, and every write waits in an approval queue. Text written by outsiders, such as maintenance notes and tickets, taints the run, so it cannot unlock anything. Outside clients get the same tools over MCP, under the same rules.
+- **Memory, scheduling and delegation:** each memory records where it came from, the operator confirms it, and a correction supersedes the old memory. Scheduled checks run in simulated time, and the harness, not the model, keeps alerts to one per problem. Diagnosis tasks can go to a read-only sub-agent, whose trace nests under the parent run's.
+- **Results:** 96 scored runs cover 12 cases in 9 categories, with two local models at two context budgets. gpt-oss-20b passed 19/24 and 17/24. The larger devstral-small-2 passed 12/24 and 10/24, at about four times the latency. The harness guarantees held in every run: no write ran without approval, and each simulated night sent one leak alert, on time. Delegation failed for both models (0/8), and the context budget made no measurable difference on these questions.
+- **Rigor:** ground truth comes from the simulator. The checks were not loosened after seeing results; the report gives strict and lenient counts. Every run leaves a trace tree. Eleven design decisions are written up with their trade-offs, most of them with what would change at larger scale.
+- **Built with Claude Code:** I wrote the design spec, the fixed technical choices and each milestone's acceptance criteria. Claude Code implemented it milestone by milestone, checking every stage that uses a model on a local model.
+
 ### Featured: an agent and the evals that judge it
 
 [**nfl_agent_evals**](https://github.com/azlarry/nfl_agent_evals) is a local tool-using agent that answers questions about a fixed 2025 NFL dataset, together with the evaluation harness that measures it. The agent is the easy part; the project is about how to tell whether an agent is any good.
